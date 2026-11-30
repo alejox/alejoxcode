@@ -7,7 +7,7 @@ const t = multichatHome.es;
 export const metadata: Metadata = {
   title: t.metaTitle,
   description: t.metaDescription,
-  alternates: { canonical: multichatPath.es.home, languages: { es: multichatPath.es.home, en: multichatPath.en.home } },
+  alternates: { canonical: multichatPath.es.home, languages: { es: multichatPath.es.home, en: multichatPath.en.home, "x-default": multichatPath.es.home } },
 };
 
 export default function Page() {

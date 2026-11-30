@@ -7,7 +7,7 @@ const doc = legal.privacy.en;
 export const metadata: Metadata = {
   title: `${doc.title} — Alejandro Grajales`,
   description: doc.description,
-  alternates: { canonical: "/en/privacy", languages: { es: "/privacidad", en: "/en/privacy" } },
+  alternates: { canonical: "/en/privacy", languages: { es: "/privacidad", en: "/en/privacy", "x-default": "/privacidad" } },
 };
 
 export default function Page() {

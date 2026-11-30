@@ -11,7 +11,7 @@ export function rootMetadata(locale: Locale): Metadata {
     icons: { icon: "/icon.png", apple: "/icon.png" },
     // Search Console (propiedad de alejoxcode.com, para la verificación de AC Multichat en Google).
     verification: { google: "7diLGgenFIjdcZtV8cTcoBhCUwlyFLjwxL7Sbbdxm7c" },
-    alternates: { canonical: localePath[locale], languages: { es: localePath.es, en: localePath.en } },
+    alternates: { canonical: localePath[locale], languages: { es: localePath.es, en: localePath.en, "x-default": localePath.es } },
     openGraph: {
       title: t.title,
       description: t.description,
