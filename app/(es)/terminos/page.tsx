@@ -7,7 +7,7 @@ const doc = legal.terms.es;
 export const metadata: Metadata = {
   title: `${doc.title} — Alejandro Grajales`,
   description: doc.description,
-  alternates: { canonical: "/terminos", languages: { es: "/terminos", en: "/en/terms" } },
+  alternates: { canonical: "/terminos", languages: { es: "/terminos", en: "/en/terms", "x-default": "/terminos" } },
 };
 
 export default function Page() {
