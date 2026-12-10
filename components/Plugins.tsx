@@ -15,7 +15,7 @@ import { PageTabs } from "./PluginTabs";
 import { SpeedDeckMock } from "./SpeedDeckMock";
 import { UnlockAt } from "./UnlockAt";
 
-const SHOWCASES = ["multi-chat", "goal-bar", "football-scores", "basketball-scores"];
+const SHOWCASES = ["multi-chat", "goal-bar", "football-scores"];
 
 const chip = "rounded-md bg-panel-2 px-2 py-1 text-[11px] text-frost";
 const soonBadge = "flex items-center gap-2 rounded-md bg-panel-2 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-brand-blue";
@@ -131,6 +131,24 @@ export async function Plugins({ locale }: { locale: Locale }) {
                           {t.pluginsPage.videoSoon}
                         </span>
                       )}
+                    </div>
+                  ) : p.image && p.videoSoon ? (
+                    // Miniatura del video que viene: la misma imagen de YouTube.
+                    <div className="relative w-full">
+                      <Image
+                        src={p.image}
+                        alt={p.imageAlt}
+                        width={1672}
+                        height={941}
+                        sizes="(min-width: 1024px) 460px, 100vw"
+                        className="aspect-video w-full rounded-2xl object-cover shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8)]"
+                      />
+                      <span className="absolute -top-3 left-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#FF0033] px-3 py-1 text-[11px] font-semibold text-white shadow-[0_8px_20px_rgb(255_0_51/0.4)]">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                        {t.pluginsPage.videoSoon}
+                      </span>
                     </div>
                   ) : p.image ? (
                     <Image

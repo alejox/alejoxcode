@@ -316,8 +316,8 @@ const es = {
         videoSoon: true,
         obsForum: "",
         obsForumSoon: false,
-        image: "",
-        imageAlt: "",
+        image: "/img/plugins/basketball-scores.webp",
+        imageAlt: "AC Basketball Scores: plugin gratis para OBS Studio con partidos de baloncesto en vivo en tu stream",
         downloads: [
           { id: "windows" as const, label: "Windows", hint: "Plugin .zip", platform: "windows" as const },
           { id: "macos" as const, label: "macOS", hint: "Apple Silicon .zip", platform: "macos" as const },
@@ -774,8 +774,8 @@ const en: Content = {
         videoSoon: true,
         obsForum: "",
         obsForumSoon: false,
-        image: "",
-        imageAlt: "",
+        image: "/img/plugins/basketball-scores.webp",
+        imageAlt: "AC Basketball Scores: free OBS Studio plugin with live basketball games in your stream",
         downloads: [
           { id: "windows" as const, label: "Windows", hint: "Plugin .zip", platform: "windows" as const },
           { id: "macos" as const, label: "macOS", hint: "Apple Silicon .zip", platform: "macos" as const },
