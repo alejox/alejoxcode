@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/content";
 import { legal, legalLabels, legalPath, type LegalDoc } from "@/lib/legal";
+import { gamepadHome, gamepadPath, gamepadPrivacy } from "@/lib/gamepad";
 import { multichatHome, multichatPath, multichatPrivacy } from "@/lib/multichat";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
@@ -21,13 +22,19 @@ export function linkify(text: string) {
   });
 }
 
-type DocKey = "terms" | "privacy" | "multichatPrivacy";
+type DocKey = "terms" | "privacy" | "multichatPrivacy" | "gamepadPrivacy";
 
 export function LegalPage({ locale, doc }: { locale: Locale; doc: DocKey }) {
   const otherLocale = locale === "es" ? "en" : "es";
   const l = legalLabels[locale];
-  const d: LegalDoc = doc === "multichatPrivacy" ? multichatPrivacy[locale] : legal[doc][locale];
-  const altHref = doc === "multichatPrivacy" ? multichatPath[otherLocale].privacy : legalPath[otherLocale][doc];
+  const d: LegalDoc =
+    doc === "multichatPrivacy" ? multichatPrivacy[locale] : doc === "gamepadPrivacy" ? gamepadPrivacy[locale] : legal[doc][locale];
+  const altHref =
+    doc === "multichatPrivacy"
+      ? multichatPath[otherLocale].privacy
+      : doc === "gamepadPrivacy"
+        ? gamepadPath[otherLocale].privacy
+        : legalPath[otherLocale][doc];
   // Enlaces al pie: los otros documentos que aplican.
   const links =
     doc === "multichatPrivacy"
@@ -35,7 +42,9 @@ export function LegalPage({ locale, doc }: { locale: Locale; doc: DocKey }) {
           { href: multichatPath[locale].home, label: multichatHome[locale].title },
           { href: legalPath[locale].terms, label: l.terms },
         ]
-      : [{ href: legalPath[locale][doc === "terms" ? "privacy" : "terms"], label: doc === "terms" ? l.privacy : l.terms }];
+      : doc === "gamepadPrivacy"
+        ? [{ href: gamepadPath[locale].home, label: gamepadHome[locale].title }]
+        : [{ href: legalPath[locale][doc === "terms" ? "privacy" : "terms"], label: doc === "terms" ? l.privacy : l.terms }];
 
   return (
     <>

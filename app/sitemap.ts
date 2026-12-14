@@ -20,13 +20,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: languages.en, changeFrequency: "monthly" as const, priority, alternates: { languages } },
       ];
     }),
-    ...(() => {
-      const languages = { es: `${site.url}${gamepadPath.es}`, en: `${site.url}${gamepadPath.en}`, "x-default": `${site.url}${gamepadPath.es}` };
+    ...(["home", "privacy"] as const).flatMap((page) => {
+      const languages = { es: `${site.url}${gamepadPath.es[page]}`, en: `${site.url}${gamepadPath.en[page]}`, "x-default": `${site.url}${gamepadPath.es[page]}` };
+      const priority = page === "home" ? 0.6 : 0.4;
       return [
-        { url: languages.es, changeFrequency: "monthly" as const, priority: 0.6, alternates: { languages } },
-        { url: languages.en, changeFrequency: "monthly" as const, priority: 0.6, alternates: { languages } },
+        { url: languages.es, changeFrequency: "monthly" as const, priority, alternates: { languages } },
+        { url: languages.en, changeFrequency: "monthly" as const, priority, alternates: { languages } },
       ];
-    })(),
+    }),
     ...(["terms", "privacy"] as const).flatMap((doc) => {
       const languages = { es: `${site.url}${legalPath.es[doc]}`, en: `${site.url}${legalPath.en[doc]}`, "x-default": `${site.url}${legalPath.es[doc]}` };
       return [

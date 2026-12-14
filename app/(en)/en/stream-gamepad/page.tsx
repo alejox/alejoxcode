@@ -9,7 +9,7 @@ const t = gamepadHome.en;
 export const metadata: Metadata = {
   title: t.metaTitle,
   description: t.metaDescription,
-  alternates: { canonical: gamepadPath.en, languages: { es: gamepadPath.es, en: gamepadPath.en, "x-default": gamepadPath.es } },
+  alternates: { canonical: gamepadPath.en.home, languages: { es: gamepadPath.es.home, en: gamepadPath.en.home, "x-default": gamepadPath.es.home } },
 };
 
 export default function Page() {

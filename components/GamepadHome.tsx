@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/content";
 import { getLatestRelease } from "@/lib/downloads";
-import { GAMEPAD_REPO, gamepadHome, gamepadPath } from "@/lib/gamepad";
+import { GAMEPAD_REPO, gamepadHome, gamepadPath, gamepadPrivacy } from "@/lib/gamepad";
 import { legalPath } from "@/lib/legal";
 import { site } from "@/lib/site";
 import { Footer } from "./Footer";
@@ -21,7 +21,7 @@ export async function GamepadHome({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <Navbar locale={locale} altHref={gamepadPath[other]} />
+      <Navbar locale={locale} altHref={gamepadPath[other].home} />
       <main>
         <article className="mx-auto max-w-4xl px-4 pb-8 pt-16 sm:px-6 lg:pt-24">
           <p className="eyebrow eyebrow-left">{t.eyebrow}</p>
@@ -95,7 +95,7 @@ export async function GamepadHome({ locale }: { locale: Locale }) {
           </section>
 
           <p className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted">
-            <a href={legalPath[locale].privacy} className={link}>{locale === "es" ? "Política de privacidad" : "Privacy policy"}</a>
+            <a href={gamepadPath[locale].privacy} className={link}>{gamepadPrivacy[locale].title}</a>
             <a href={legalPath[locale].terms} className={link}>{locale === "es" ? "Términos de servicio" : "Terms of service"}</a>
           </p>
         </article>
