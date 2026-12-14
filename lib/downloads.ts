@@ -82,6 +82,15 @@ const pluginReleases: Record<string, PluginRelease> = {
       ["linux", /linux-x86_64\.tar\.gz$/i],
     ],
   },
+  "stream-gamepad": {
+    repo: "alejox/gamepad",
+    version: "0.3.0",
+    requirements: "Windows 10/11 (64 bits) · macOS 13.5+ (Apple Silicon) · Android 7+",
+    matchers: [
+      ["windows", /Setup-[\d.]+\.exe$/i],
+      ["macos", /macOS-arm64\.dmg$/i],
+    ],
+  },
 };
 
 const cleanVersion = (tag: unknown) => {

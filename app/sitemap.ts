@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { legalPath } from "@/lib/legal";
+import { gamepadPath } from "@/lib/gamepad";
 import { multichatPath } from "@/lib/multichat";
 import { site } from "@/lib/site";
 
@@ -19,6 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: languages.en, changeFrequency: "monthly" as const, priority, alternates: { languages } },
       ];
     }),
+    ...(() => {
+      const languages = { es: `${site.url}${gamepadPath.es}`, en: `${site.url}${gamepadPath.en}`, "x-default": `${site.url}${gamepadPath.es}` };
+      return [
+        { url: languages.es, changeFrequency: "monthly" as const, priority: 0.6, alternates: { languages } },
+        { url: languages.en, changeFrequency: "monthly" as const, priority: 0.6, alternates: { languages } },
+      ];
+    })(),
     ...(["terms", "privacy"] as const).flatMap((doc) => {
       const languages = { es: `${site.url}${legalPath.es[doc]}`, en: `${site.url}${legalPath.en[doc]}`, "x-default": `${site.url}${legalPath.es[doc]}` };
       return [
