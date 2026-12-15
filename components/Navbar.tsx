@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { content, localePath, type Locale } from "@/lib/content";
+import { devtecia, devteciaUrl } from "@/lib/devtecia";
 import { GlobeIcon } from "./Icons";
 import { Logo } from "./Logo";
 
@@ -46,6 +47,15 @@ export function Navbar({ locale, altHref }: { locale: Locale; altHref?: string }
         </ul>
 
         <div className="flex items-center gap-2">
+          <a
+            href={devteciaUrl(locale, "nav")}
+            target="_blank"
+            rel="noopener"
+            className="hidden items-center gap-2 rounded-full bg-[#fafafa] py-1.5 pl-1.5 pr-4 text-sm font-semibold text-[#25292d] transition hover:bg-white sm:inline-flex"
+          >
+            <img src="/img/devtecia/devtecia-simbolo-grafito.svg" alt="" width={22} height={22} className="size-[22px]" />
+            {devtecia[locale].nav}
+          </a>
           <LangSwitch />
           <button
             className="rounded-full p-2 text-mist hover:text-white lg:hidden"
@@ -69,6 +79,12 @@ export function Navbar({ locale, altHref }: { locale: Locale; altHref?: string }
               </a>
             </li>
           ))}
+          <li className="sm:hidden">
+            <a href={devteciaUrl(locale, "nav")} target="_blank" rel="noopener" className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[#fafafa] px-4 py-2.5 font-semibold text-[#25292d]">
+              <img src="/img/devtecia/devtecia-simbolo-grafito.svg" alt="" width={20} height={20} className="size-5" />
+              {devtecia[locale].nav} · Devtecia
+            </a>
+          </li>
         </ul>
       )}
     </header>

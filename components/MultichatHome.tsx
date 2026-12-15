@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/content";
 import { legalPath } from "@/lib/legal";
 import { MULTICHAT_RELEASES, MULTICHAT_REPO, multichatHome, multichatPath } from "@/lib/multichat";
 import { site } from "@/lib/site";
+import { DevteciaBanner } from "./Devtecia";
 import { Footer } from "./Footer";
 import { DownloadIcon, GithubIcon } from "./Icons";
 import { linkify } from "./LegalPage";
@@ -76,6 +77,7 @@ export function MultichatHome({ locale }: { locale: Locale }) {
             <a href={legalPath[locale].terms} className={link}>{t.termsCta}</a>
           </p>
         </article>
+        <DevteciaBanner locale={locale} placement="ac-multichat" />
       </main>
       <Footer locale={locale} />
     </>

@@ -3,6 +3,7 @@ import { getLatestRelease } from "@/lib/downloads";
 import { GAMEPAD_REPO, gamepadHome, gamepadPath, gamepadPrivacy } from "@/lib/gamepad";
 import { legalPath } from "@/lib/legal";
 import { site } from "@/lib/site";
+import { DevteciaBanner } from "./Devtecia";
 import { Footer } from "./Footer";
 import { AppleIcon, DownloadIcon, GithubIcon, WindowsIcon } from "./Icons";
 import { Navbar } from "./Navbar";
@@ -99,6 +100,7 @@ export async function GamepadHome({ locale }: { locale: Locale }) {
             <a href={legalPath[locale].terms} className={link}>{locale === "es" ? "Términos de servicio" : "Terms of service"}</a>
           </p>
         </article>
+        <DevteciaBanner locale={locale} placement="stream-gamepad" />
       </main>
       <Footer locale={locale} />
     </>

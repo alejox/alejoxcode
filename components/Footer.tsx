@@ -1,4 +1,5 @@
 import { content, localePath, type Locale } from "@/lib/content";
+import { devtecia, devteciaUrl } from "@/lib/devtecia";
 import { legalLabels, legalPath } from "@/lib/legal";
 import { SOCIAL_LABEL, site } from "@/lib/site";
 import { SOCIAL_ICONS } from "./Icons";
@@ -39,6 +40,10 @@ export function Footer({ locale }: { locale: Locale }) {
           <Logo />
           <p className="max-w-sm text-sm text-muted">{t.footer.tagline}</p>
           <Socials />
+          <a href={devteciaUrl(locale, "footer", "home")} target="_blank" rel="noopener" className="flex max-w-sm flex-col gap-2 rounded-2xl bg-[#fafafa] px-4 py-3 text-sm font-semibold text-[#25292d] transition hover:bg-white">
+            <img src="/img/devtecia/devtecia-logo-grafito.svg" alt="Devtecia" width={120} height={24} className="h-6 w-auto self-start" />
+            <span className="text-[#526677]">{devtecia[locale].footer} →</span>
+          </a>
         </div>
         <div>
           <h4 className="mb-3 font-mono text-xs uppercase tracking-[0.1em] text-muted">{t.footer.site}</h4>

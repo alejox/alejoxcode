@@ -5,6 +5,7 @@ import { legalLabels, legalPath } from "@/lib/legal";
 import { multichatPath } from "@/lib/multichat";
 import { ALERTS_LAUNCH, site } from "@/lib/site";
 import { Countdown } from "./Countdown";
+import { DevteciaBanner } from "./Devtecia";
 import { Footer } from "./Footer";
 import { ArrowIcon, DownloadIcon, GithubIcon, LockIcon, PlatformIcon, YoutubeIcon } from "./Icons";
 import { LaunchPopup } from "./LaunchPopup";
@@ -615,6 +616,7 @@ export async function Plugins({ locale }: { locale: Locale }) {
           </div>
         </section>
         </PageTabs>
+        <DevteciaBanner locale={locale} placement="plugins" />
       </main>
       <Footer locale={locale} />
     </>

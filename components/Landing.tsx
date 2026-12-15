@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { content, type Locale, type Project } from "@/lib/content";
+import { DEVTECIA_PROJECTS, devtecia, devteciaUrl } from "@/lib/devtecia";
 import { legalLabels, legalPath } from "@/lib/legal";
 import { site } from "@/lib/site";
+import { DevteciaSection } from "./Devtecia";
 import { Footer, Socials } from "./Footer";
 import { HeroMotion } from "./HeroMotion";
 import { ArrowIcon, GithubIcon, GlobeIcon, LinkedinIcon, MailIcon } from "./Icons";
@@ -12,6 +14,7 @@ import { SectionHead } from "./Section";
 export function Landing({ locale }: { locale: Locale }) {
   const t = content[locale];
   const pluginsPath = locale === "es" ? "/plugins" : "/en/plugins";
+  const dv = devtecia[locale];
 
   return (
     <>
@@ -23,6 +26,14 @@ export function Landing({ locale }: { locale: Locale }) {
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-4 pb-20 pt-16 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-24">
             <div className="text-center lg:text-left">
               <p className="eyebrow lg:justify-start lg:before:hidden">{t.hero.eyebrow}</p>
+              <a
+                href="#devtecia"
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#fafafa] py-1.5 pl-2 pr-4 text-sm font-semibold text-[#25292d] shadow-[0_0_32px_rgb(152_192_239/0.35)] transition hover:-translate-y-0.5"
+              >
+                <Image src="/img/devtecia/devtecia-simbolo-grafito.svg" alt="" width={24} height={24} unoptimized className="size-6" />
+                {dv.heroBadge}
+                <ArrowIcon width={14} height={14} />
+              </a>
               <h1 className="text-gradient glow-text mt-7 text-[52px] leading-[1.04] sm:text-[80px]">
                 Alejandro
                 <br />
@@ -35,6 +46,9 @@ export function Landing({ locale }: { locale: Locale }) {
               <div className="mt-10 flex flex-wrap justify-center gap-3 lg:justify-start">
                 <a href="#projects" className="btn-primary btn-lg">
                   {t.hero.ctaProjects} <ArrowIcon width={16} height={16} />
+                </a>
+                <a href={devteciaUrl(locale, "hero")} target="_blank" rel="noopener" className="btn-lg inline-flex items-center gap-2 rounded-full bg-[#fafafa] font-semibold text-[#25292d] transition hover:-translate-y-0.5 hover:bg-white">
+                  {dv.heroCta} <ArrowIcon width={16} height={16} />
                 </a>
                 <a href="#productos" className="btn-ghost btn-lg">{t.store.heroCta}</a>
                 <a href="#contact" className="btn-ghost btn-lg">{t.hero.ctaContact}</a>
@@ -54,6 +68,9 @@ export function Landing({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
+
+        {/* DEVTECIA: software a la medida */}
+        <DevteciaSection locale={locale} />
 
         {/* PRODUCTOS PARA STREAMERS */}
         <section id="productos" className="mx-auto mt-24 max-w-[1200px] scroll-mt-24 px-4 sm:px-6">
@@ -158,6 +175,10 @@ export function Landing({ locale }: { locale: Locale }) {
               </div>
             </div>
             <dl className="grid gap-3 sm:grid-cols-2 lg:mt-24 lg:grid-cols-1">
+              <a href={devteciaUrl(locale, "about", "home")} target="_blank" rel="noopener" className="block rounded-[20px] bg-[#fafafa] px-5 py-4 transition hover:-translate-y-0.5">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#526677]">{dv.aboutFact.label}</dt>
+                <dd className="mt-1 text-[15px] font-semibold text-[#25292d]">{dv.aboutFact.value}</dd>
+              </a>
               {t.about.facts.map((f) => (
                 <div key={f.label} className="glass px-5 py-4">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">{f.label}</dt>
@@ -173,7 +194,7 @@ export function Landing({ locale }: { locale: Locale }) {
           <SectionHead eyebrow={t.projects.eyebrow} title={t.projects.title}>{t.projects.intro}</SectionHead>
           <div className="grid gap-6 md:grid-cols-2">
             {t.projects.items.map((p, i) => (
-              <ProjectCard key={p.name} project={p} index={i} wide={i === t.projects.items.length - 1} />
+              <ProjectCard key={p.name} project={p} index={i} wide={i === t.projects.items.length - 1} madeWith={DEVTECIA_PROJECTS.has(p.name) ? dv.madeWith : undefined} />
             ))}
           </div>
         </section>
@@ -223,6 +244,15 @@ export function Landing({ locale }: { locale: Locale }) {
                 <LinkedinIcon width={16} height={16} /> LinkedIn
               </a>
             </div>
+            <div className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-4 rounded-3xl bg-[#fafafa] p-6 text-[#25292d] sm:flex-row sm:text-left">
+              <div className="flex-1">
+                <p className="text-lg font-semibold">{dv.contactTitle}</p>
+                <p className="mt-1 text-sm text-[#59626a]">{dv.contactText}</p>
+              </div>
+              <a href={devteciaUrl(locale, "contact")} target="_blank" rel="noopener" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#25292d] px-5 py-3 text-sm font-semibold text-[#fafafa] transition hover:bg-[#526677]">
+                {dv.cta} <ArrowIcon width={14} height={14} />
+              </a>
+            </div>
             <div className="mt-10 flex flex-col items-center gap-4">
               <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted">
                 {t.contact.follow} <span className="text-frost normal-case">{site.handle}</span>
@@ -237,7 +267,7 @@ export function Landing({ locale }: { locale: Locale }) {
   );
 }
 
-function ProjectCard({ project, index, wide }: { project: Project; index: number; wide: boolean }) {
+function ProjectCard({ project, index, wide, madeWith }: { project: Project; index: number; wide: boolean; madeWith?: string }) {
   return (
     <a
       href={project.href}
@@ -249,6 +279,12 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
         <span className="font-mono text-[11px] text-muted/60">{String(index + 1).padStart(2, "0")}</span>
       </div>
       <h3 className="mt-5 text-2xl text-ice">{project.name}</h3>
+      {madeWith && (
+        <span className="mt-2 inline-flex items-center gap-1.5 self-start rounded-full bg-[#fafafa] py-1 pl-1.5 pr-3 text-[11px] font-semibold text-[#25292d]">
+          <Image src="/img/devtecia/devtecia-simbolo-grafito.svg" alt="" width={16} height={16} unoptimized className="size-4" />
+          {madeWith}
+        </span>
+      )}
       <p className="mt-2 leading-relaxed text-mist">{project.summary}</p>
       <ul className={`mt-5 grid gap-2.5 ${wide ? "md:grid-cols-3" : ""}`}>
         {project.highlights.map((h) => (
